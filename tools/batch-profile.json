@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "FR-CMG-AMOUNT-001: Exact Euro cents (0,00..50000,00 EUR) with decimal comma, rejecting grouping separators and sub-cent precision",
+      "regional": true
+    },
+    "monthlyIncomeField": {
+      "kind": "field",
+      "basis": "FR-CMG-FIELD-INC-001: Monthly household resources (N-2 / 12) accepts 0,00..50000,00 EUR",
+      "regional": true
+    },
+    "hourlyWageField": {
+      "kind": "field",
+      "basis": "FR-CMG-FIELD-WAGE-001: Salary-only hourly wage accepts 0,01..50,00 EUR/h",
+      "regional": true
+    },
+    "monthlyHoursField": {
+      "kind": "field",
+      "basis": "FR-CMG-FIELD-HRS-001: Monthly care hours accepts whole integers 1..300",
+      "regional": true
+    },
+    "employerSocialField": {
+      "kind": "field",
+      "basis": "FR-CMG-FIELD-SOC-001: Optional monthly total eligible social contributions (employer + employee) accepts 0,00..5000,00 EUR",
+      "regional": true
+    },
+    "dependentChildrenField": {
+      "kind": "field",
+      "basis": "FR-CMG-FIELD-KIDS-001: Dependent children accepts whole integers 1..10",
+      "regional": true
+    },
+    "q1VsAprRuleSetBoundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-DATE-2026: 2026-03-31 uses fr-cmg-2026-q1 (€815 floor, €4.85/€8.00); 2026-04-01 switches to fr-cmg-2026-apr (€821 floor, €4.91/€8.09)",
+      "regional": true
+    },
+    "cmgFloor821Boundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-FLOOR-CMG: From Apr 2026, R_CMG clamps at €821.00 (DSS/2B/2026/46 p. 7)",
+      "regional": true
+    },
+    "psuFloor81462Boundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-FLOOR-PSU: CNAF 2026 Crèche PSU clamps at €814.62 (distinct from CMG €821.00)",
+      "regional": true
+    },
+    "resourceCeiling8500Boundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-CEIL-8500: Monthly resources above €8,500 clamp to €8,500 for CMG & PSU",
+      "regional": true
+    },
+    "assmatCap809ProRataBoundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-CAP-ASSMAT: Above €8.09/h (Apr 2026), Assmat CMG cotisations switches from 100% to pro-rata (8.09 / hourlyWage)",
+      "regional": true
+    },
+    "domicileCotCap524Boundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-COT-524: Garde à domicile (<3y) 50% social contribution coverage caps at €524.00/mo from Apr 2026",
+      "regional": true
+    },
+    "domicileCotCap263Boundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-COT-263: Garde à domicile (3-5y) 50% social contribution coverage caps at €263.00/mo from Apr 2026",
+      "regional": true
+    },
+    "multiAeehTierShiftBoundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-AEEH: Each AEEH child shifts effort tier down by 1 (0->0.0619%, 1->0.0516%, 2->0.0413%)",
+      "regional": true
+    },
+    "jan1Age6TaxCreditBoundary": {
+      "kind": "boundary",
+      "basis": "FR-CMG-BOUNDARY-AGE6: CGI Art. 200 quater B checks age on Jan 1 (<6); 5 stays eligible (€3,500 cap), 6 becomes €0",
+      "regional": true
+    }
+  }
+}

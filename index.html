@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr" data-region="FR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Simulateur CMG 2026 réformé (France · Décret 2025-515 &amp; DSS/2B/2026/46) : assistant maternel, garde à domicile, cotisations sociales, crédit d'impôt 50 % et comparaison Crèche PSU 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CMG 2026 &amp; Crèche PSU (France · Réforme Garde d’Enfant)">
+  <meta property="og:description" content="Calcul local exact en centimes d'euro : CMG rémunération + cotisations, crédit d'impôt 50 % (Art. 200 quater B / 199 sexdecies) vs Crèche PSU 2026.">
+  <title>CMG 2026 &amp; Crèche PSU (France · Réforme Garde d’Enfant)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="FR">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><circle cx="12" cy="13.5" r="2.2"/></svg>
+          <strong id="appTitle" data-text="appTitle">CMG 2026 &amp; Crèche PSU</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">FR · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Annuler" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Rétablir" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Aide et paramètres" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Barèmes 2026 (Décret 2025-515, DSS/2B/2026/46 au 1er avril 2026 &amp; CNAF PSU 2026). Vérifiez les revalorisations au 1er janvier 2027.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Les données enregistrées étaient invalides. Les valeurs par défaut ont été restaurées.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Effacer les données enregistrées</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span id="errorBannerText" data-text="errorRecovery">Erreur inattendue. Réinitialisez le formulaire ou rechargez la page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Réinitialiser</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">Reste à charge net mensuel (CMG + crédit d’impôt 50 %)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroNetOut" dir="ltr">—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDirectLabel">Votre mode de garde (net)</span>
+            <div class="bar-track"><span id="barDirectFill" class="bar-fill bar-option" style="width:0%"></span></div>
+            <strong id="barDirectVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barPsuLabel">Crèche PSU (net 2026)</span>
+            <div class="bar-track"><span id="barPsuFill" class="bar-fill bar-option is-winner" style="width:0%"></span></div>
+            <strong id="barPsuVal" class="bar-val num accent-text" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Coût brut avant aides</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill bar-option is-muted" style="width:0%"></span></div>
+            <strong id="barGrossVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCmgLabel">CMG mensuel (rém. + cotis.)</span>
+            <strong id="cmgOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="cmgSub" class="cell-sub num">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTaxLabel">Crédit d’impôt 50 % (annualisé)</span>
+            <strong id="taxOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="taxSub" class="cell-sub num">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPsuLabel">Comparaison Crèche PSU (2026)</span>
+            <strong id="psuOut" class="num" dir="ltr">—</strong>
+            <small id="psuSub" class="cell-sub num">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualLabel">Projection annuelle (12 mois constants)</span>
+            <strong id="annualOut" class="num" dir="ltr">—</strong>
+            <small id="annualSub" class="cell-sub num">—</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="info">—</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="presetSectionLabel">Scénarios rapides (Barèmes 2026 · DSS/2B/2026/46)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetAssmatBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetAssmatMid">Assmat · 3 500 €</button>
+            <button id="presetFloorBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetLowFloor">Plancher 821 € / 814,62 €</button>
+            <button id="presetDomicileBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetDomicile2">Domicile · 2 enf. + cotis.</button>
+            <button id="presetSingleBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSingle12">Parent isolé · 6–11 ans</button>
+          </div>
+        </div>
+
+        <div class="pair-grid-2">
+          <div class="field">
+            <label for="periodSelect" class="label" data-text="periodLabel">Période 2026 (barème CMG)</label>
+            <select id="periodSelect" class="select-input">
+              <option value="2026-07-01" data-text="periodApr">Avr–Déc 2026 (1er avr. : 4,91 € / 8,09 €)</option>
+              <option value="2026-02-01" data-text="periodQ1">Jan–Mar 2026 (T1 : 4,85 € / 8,00 €)</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label" data-text="careModeLabel">Mode de garde (emploi direct)</span>
+            <div class="seg-group" role="group" aria-label="Mode de garde">
+              <button id="modeAssmatBtn" type="button" class="seg-btn" data-mode="assistante_maternelle" aria-pressed="true" data-text="careAssmat">Assistant maternel (réf. 4,91 €)</button>
+              <button id="modeDomicileBtn" type="button" class="seg-btn" data-mode="garde_domicile" aria-pressed="false" data-text="careDomicile">Garde à domicile (réf. 10,50 €)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-grid-2">
+          <div class="field">
+            <label for="incomeInput" class="label" data-text="incomeLabel">Ressources mensuelles N-2 ÷ 12 (€/mois)</label>
+            <div class="stepper">
+              <button id="incomeDown" type="button" aria-label="-250 €">−250</button>
+              <input size="1" id="incomeInput" type="text" inputmode="decimal" autocomplete="off" value="3500,00" dir="ltr">
+              <button id="incomeUp" type="button" aria-label="+250 €">+250</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="hoursInput" class="label" data-text="hoursLabel">Heures de garde / mois (1–300)</label>
+            <div class="stepper">
+              <button id="hoursDown" type="button" aria-label="-10 h">−10</button>
+              <input size="1" id="hoursInput" type="text" inputmode="numeric" autocomplete="off" value="160" dir="ltr">
+              <button id="hoursUp" type="button" aria-label="+10 h">+10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-grid-2">
+          <div class="field">
+            <label for="wageInput" class="label" data-text="wageLabel">Salaire horaire éligible seul (€/h, hors repas &amp; entretien &gt;2,65 €/j)</label>
+            <div class="stepper">
+              <button id="wageDown" type="button" aria-label="-0,25 €">−0,25</button>
+              <input size="1" id="wageInput" type="text" inputmode="decimal" autocomplete="off" value="5,00" dir="ltr">
+              <button id="wageUp" type="button" aria-label="+0,25 €">+0,25</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="socialInput" class="label" data-text="socialLabel">Cotisations sociales totales éligibles (€/mois : patronales + salariales, 0 € = salaire seul)</label>
+            <div class="stepper">
+              <button id="socialDown" type="button" aria-label="-50 €">−50</button>
+              <input size="1" id="socialInput" type="text" inputmode="decimal" autocomplete="off" value="0,00" dir="ltr">
+              <button id="socialUp" type="button" aria-label="+50 €">+50</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-grid-3">
+          <div class="field">
+            <label for="childrenInput" class="label" data-text="childrenLabel">Enfants à charge (1–10)</label>
+            <div class="stepper">
+              <button id="childrenDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="childrenInput" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+              <button id="childrenUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="aeehInput" class="label" data-text="aeehLabel">Enfants AEEH (0–N, −1 rang/enf.)</label>
+            <div class="stepper">
+              <button id="aeehDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="aeehInput" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              <button id="aeehUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sharedCountInput" class="label" data-text="sharedCountLabel">Enfants en résidence alternée</label>
+            <div class="stepper">
+              <button id="sharedCountDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="sharedCountInput" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              <button id="sharedCountUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pair-grid-2">
+          <div class="field">
+            <label for="bracketSelect" class="label" data-text="bracketLabel">Âge actuel de l’enfant</label>
+            <select id="bracketSelect" class="select-input">
+              <option value="under3" data-text="bracketUnder3">Moins de 3 ans</option>
+              <option value="age3to5" data-text="bracket3to5">3 à 5 ans</option>
+              <option value="age6to11" data-text="bracket6to11">6 à 11 ans</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ageJan1Input" class="label" data-text="ageJan1Label">Âge au 1er janvier (0–11)</label>
+            <div class="stepper">
+              <button id="ageJan1Down" type="button" aria-label="-1">−1</button>
+              <input size="1" id="ageJan1Input" type="text" inputmode="numeric" autocomplete="off" value="1" dir="ltr">
+              <button id="ageJan1Up" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-grid-2">
+          <button id="singleParentToggle" type="button" class="toggle-child-btn" aria-pressed="false">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span data-text="singleParentToggle">Famille monoparentale (CMG jusqu’aux 12 ans)</span>
+          </button>
+          <button id="sharedCustodyToggle" type="button" class="toggle-child-btn" aria-pressed="false">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span data-text="sharedCustodyToggle">Enfant gardé en résidence alternée (½ plafond 200 quater B)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">CMG = Coût éligible × max(0, 1 − R_CMG × Taux / Réf.) · Assmat 100 % cotis. (prorata &gt; plafond) · Domicile 50 % (max 524/263 €)</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Jeu de règles actif :</span>
+          <code id="traceRuleVal">—</code>
+        </div>
+
+        <div class="optin-row">
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Inclure mes montants &amp; le lien scénario (#) lors du partage</span>
+          </button>
+          <button id="saveOptInBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            <span data-text="saveOptInLabel">Mémoriser mes saisies dans ce navigateur (local uniquement)</span>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Partager</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copier</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Imprimer</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Réinitialiser</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Sélectionnez et copiez le récapitulatif :</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Fermer</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Calcul local indicatif (CSS Art. D. 531-17/18, DSS/2B/2026/46, CNAF PSU 2026, CGI 200 quater B &amp; 199 sexdecies). Projection 12 mois constants ; BOFiP : repas exclus du crédit d’impôt hors domicile, entretien retenu jusqu’à 2,65 €/j.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Aide &amp; Paramètres</h2>
+      <button id="close" aria-label="Fermer">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Langue</label>
+      <select id="language" aria-label="Langue"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Partager le lien de l’app</span>
+    </button>
+
+    <div class="help-box">
+      <h3 data-text="helpRulesTitle">Règles officielles 2026 (France)</h3>
+      <p data-text="helpRulesBody">• CMG emploi direct (Art. D. 531-18 &amp; DSS/2B/2026/46 au 1er avr. 2026) : plancher 821 €/mois (815 € au T1), plafond 8 500 €/mois.</p>
+    </div>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Vérifier et installer les mises à jour</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="fr-cmg-garde.html">
+      <span data-text="download">Télécharger le fichier hors ligne</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Versions précédentes</summary>
+      <div class="current-version"><span data-text="pastCurrent">Version actuelle</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Afficher toutes les versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Plus d’apps web par TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=fr-cmg-garde&amp;lang=fr" target="_blank" rel="noopener noreferrer" data-text="feedback">Signaler une erreur / suggérer</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Annuler</button>
+  </div>
+</body>
+</html>

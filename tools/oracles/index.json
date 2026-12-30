@@ -1,0 +1,1942 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "fr-cmg-garde",
+  "cases": [
+    {
+      "id": "FR-CMG-01-DEFAULT-ASSMAT-APR2026",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18",
+        "DSS-2B-2026-46",
+        "CNAF-PSU-2026"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "5588",
+        "grossWageCents": "80000",
+        "eligWageCents": "80000",
+        "cmgRemCents": "44701",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "44701",
+        "netBeforeTaxCents": "35299",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "20716",
+        "psuHourlyRateCents": "217",
+        "psuGrossMonthlyCents": "34720",
+        "psuFinalNetMonthlyCents": "20137",
+        "vsPsuMonthlyDeltaCents": "579"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=0 (619ppm).",
+        "GrossWage=80000c, EligWage=80000c, cov=5588bps -> CMG_rem=44701c + CMG_cot=0c = 44701c; NetBeforeTax=35299c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=20716c/mo vs PSU=20137c/mo (delta 579c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-02-LOW-INCOME-FLOOR-APR2026",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "DSS-2B-2026-46-p7-821",
+        "CNAF-PSU-2026-81462"
+      ],
+      "input": {
+        "monthlyIncomeEur": "500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "140",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "82100",
+        "rPsuCents": "81462",
+        "coverageBps": "8965",
+        "grossWageCents": "68740",
+        "eligWageCents": "68740",
+        "cmgRemCents": "61625",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "61625",
+        "netBeforeTaxCents": "7115",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "42690",
+        "taxCreditMonthlyCents": "3558",
+        "finalNetMonthlyCents": "3557",
+        "psuHourlyRateCents": "50",
+        "psuGrossMonthlyCents": "7000",
+        "psuFinalNetMonthlyCents": "3500",
+        "vsPsuMonthlyDeltaCents": "57"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=82100c, R_PSU=81462c, tier=0 (619ppm).",
+        "GrossWage=68740c, EligWage=68740c, cov=8965bps -> CMG_rem=61625c + CMG_cot=0c = 61625c; NetBeforeTax=7115c.",
+        "TaxCredit=3558c/mo (cap 350000c/yr) -> FinalNet=3557c/mo vs PSU=3500c/mo (delta 57c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-03-LOW-INCOME-FLOOR-Q1-2026",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-q1",
+      "evaluationDate": "2026-02-15",
+      "sourceRefs": [
+        "CMG-Q1-2026-815",
+        "CNAF-PSU-2026-81462"
+      ],
+      "input": {
+        "monthlyIncomeEur": "500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,85",
+        "monthlyHours": "140",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "81500",
+        "rPsuCents": "81462",
+        "coverageBps": "8960",
+        "grossWageCents": "67900",
+        "eligWageCents": "67900",
+        "cmgRemCents": "60837",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "60837",
+        "netBeforeTaxCents": "7063",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "42378",
+        "taxCreditMonthlyCents": "3532",
+        "finalNetMonthlyCents": "3531",
+        "psuHourlyRateCents": "50",
+        "psuGrossMonthlyCents": "7000",
+        "psuFinalNetMonthlyCents": "3500",
+        "vsPsuMonthlyDeltaCents": "31"
+      },
+      "derivation": [
+        "fr-cmg-2026-q1 (2026-02-15): R_CMG=81500c, R_PSU=81462c, tier=0 (619ppm).",
+        "GrossWage=67900c, EligWage=67900c, cov=8960bps -> CMG_rem=60837c + CMG_cot=0c = 60837c; NetBeforeTax=7063c.",
+        "TaxCredit=3532c/mo (cap 350000c/yr) -> FinalNet=3531c/mo vs PSU=3500c/mo (delta 31c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-04-Q1-VS-APR-BOUNDARY-MAR31",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-q1",
+      "evaluationDate": "2026-03-31",
+      "sourceRefs": [
+        "CMG-Q1-2026-RuleSet"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "8,05",
+        "monthlyHours": "100",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "5533",
+        "grossWageCents": "80500",
+        "eligWageCents": "80000",
+        "cmgRemCents": "44264",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "44264",
+        "netBeforeTaxCents": "36236",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "21653",
+        "psuHourlyRateCents": "217",
+        "psuGrossMonthlyCents": "21700",
+        "psuFinalNetMonthlyCents": "10850",
+        "vsPsuMonthlyDeltaCents": "10803"
+      },
+      "derivation": [
+        "fr-cmg-2026-q1 (2026-03-31): R_CMG=350000c, R_PSU=350000c, tier=0 (619ppm).",
+        "GrossWage=80500c, EligWage=80000c, cov=5533bps -> CMG_rem=44264c + CMG_cot=0c = 44264c; NetBeforeTax=36236c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=21653c/mo vs PSU=10850c/mo (delta 10803c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-05-Q1-VS-APR-BOUNDARY-APR01",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-04-01",
+      "sourceRefs": [
+        "DSS-2B-2026-46-Apr1"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "8,05",
+        "monthlyHours": "100",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "5588",
+        "grossWageCents": "80500",
+        "eligWageCents": "80500",
+        "cmgRemCents": "44980",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "44980",
+        "netBeforeTaxCents": "35520",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "20937",
+        "psuHourlyRateCents": "217",
+        "psuGrossMonthlyCents": "21700",
+        "psuFinalNetMonthlyCents": "10850",
+        "vsPsuMonthlyDeltaCents": "10087"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-04-01): R_CMG=350000c, R_PSU=350000c, tier=0 (619ppm).",
+        "GrossWage=80500c, EligWage=80500c, cov=5588bps -> CMG_rem=44980c + CMG_cot=0c = 44980c; NetBeforeTax=35520c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=20937c/mo vs PSU=10850c/mo (delta 10087c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-06-HIGH-INCOME-CEIL-AND-PRORATA-SOCIAL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-17-ProRata",
+        "CSS-D531-18-8500"
+      ],
+      "input": {
+        "monthlyIncomeEur": "10000,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "9,00",
+        "monthlyHours": "150",
+        "employerSocialEur": "540,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "2",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "850000",
+        "rPsuCents": "850000",
+        "coverageBps": "0",
+        "grossWageCents": "135000",
+        "eligWageCents": "121350",
+        "cmgRemCents": "0",
+        "cmgCotCents": "48540",
+        "cmgTotalCents": "48540",
+        "netBeforeTaxCents": "140460",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "125877",
+        "psuHourlyRateCents": "526",
+        "psuGrossMonthlyCents": "78900",
+        "psuFinalNetMonthlyCents": "64317",
+        "vsPsuMonthlyDeltaCents": "61560"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=850000c, R_PSU=850000c, tier=0 (619ppm).",
+        "GrossWage=135000c, EligWage=121350c, cov=0bps -> CMG_rem=0c + CMG_cot=48540c = 48540c; NetBeforeTax=140460c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=125877c/mo vs PSU=64317c/mo (delta 61560c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-07-ASSMAT-AT-CAP-809-100PCT-SOCIAL",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-17-100pct",
+        "DSS-2B-2026-46-809"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "8,09",
+        "monthlyHours": "100",
+        "employerSocialEur": "300,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "5588",
+        "grossWageCents": "80900",
+        "eligWageCents": "80900",
+        "cmgRemCents": "45203",
+        "cmgCotCents": "30000",
+        "cmgTotalCents": "75203",
+        "netBeforeTaxCents": "35697",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "21114",
+        "psuHourlyRateCents": "217",
+        "psuGrossMonthlyCents": "21700",
+        "psuFinalNetMonthlyCents": "10850",
+        "vsPsuMonthlyDeltaCents": "10264"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=0 (619ppm).",
+        "GrossWage=80900c, EligWage=80900c, cov=5588bps -> CMG_rem=45203c + CMG_cot=30000c = 75203c; NetBeforeTax=35697c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=21114c/mo vs PSU=10850c/mo (delta 10264c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-08-ASSMAT-ZERO-CMG-THRESHOLD-1CHILD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-ZeroFloor"
+      ],
+      "input": {
+        "monthlyIncomeEur": "7932,15",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "100",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "793215",
+        "rPsuCents": "793215",
+        "coverageBps": "0",
+        "grossWageCents": "49100",
+        "eligWageCents": "49100",
+        "cmgRemCents": "0",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "0",
+        "netBeforeTaxCents": "49100",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "34517",
+        "psuHourlyRateCents": "491",
+        "psuGrossMonthlyCents": "49100",
+        "psuFinalNetMonthlyCents": "34517",
+        "vsPsuMonthlyDeltaCents": "0"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=793215c, R_PSU=793215c, tier=0 (619ppm).",
+        "GrossWage=49100c, EligWage=49100c, cov=0bps -> CMG_rem=0c + CMG_cot=0c = 0c; NetBeforeTax=49100c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=34517c/mo vs PSU=34517c/mo (delta 0c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-09-ASSMAT-JUST-BELOW-ZERO-THRESHOLD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-NearZero"
+      ],
+      "input": {
+        "monthlyIncomeEur": "7900,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "100",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "790000",
+        "rPsuCents": "790000",
+        "coverageBps": "41",
+        "grossWageCents": "49100",
+        "eligWageCents": "49100",
+        "cmgRemCents": "199",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "199",
+        "netBeforeTaxCents": "48901",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "34318",
+        "psuHourlyRateCents": "489",
+        "psuGrossMonthlyCents": "48900",
+        "psuFinalNetMonthlyCents": "34317",
+        "vsPsuMonthlyDeltaCents": "1"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=790000c, R_PSU=790000c, tier=0 (619ppm).",
+        "GrossWage=49100c, EligWage=49100c, cov=41bps -> CMG_rem=199c + CMG_cot=0c = 199c; NetBeforeTax=48901c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=34318c/mo vs PSU=34317c/mo (delta 1c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-10-TWO-CHILDREN-AT-8500-STILL-POSITIVE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-2Kids-8500"
+      ],
+      "input": {
+        "monthlyIncomeEur": "8500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "100",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "2",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "1",
+        "effortPpm": "516",
+        "rCmgCents": "850000",
+        "rPsuCents": "850000",
+        "coverageBps": "1067",
+        "grossWageCents": "49100",
+        "eligWageCents": "49100",
+        "cmgRemCents": "5240",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "5240",
+        "netBeforeTaxCents": "43860",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "29277",
+        "psuHourlyRateCents": "439",
+        "psuGrossMonthlyCents": "43900",
+        "psuFinalNetMonthlyCents": "29317",
+        "vsPsuMonthlyDeltaCents": "-40"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=850000c, R_PSU=850000c, tier=1 (516ppm).",
+        "GrossWage=49100c, EligWage=49100c, cov=1067bps -> CMG_rem=5240c + CMG_cot=0c = 5240c; NetBeforeTax=43860c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=29277c/mo vs PSU=29317c/mo (delta -40c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-11-DOMICILE-2KIDS-UNDER3-COT524",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "DSS-2B-2026-46-p8-524",
+        "CGI-199-sexdecies"
+      ],
+      "input": {
+        "monthlyIncomeEur": "5000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "14,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "1200,00",
+        "dependentChildren": "2",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "1",
+        "effortPpm": "1032",
+        "rCmgCents": "500000",
+        "rPsuCents": "500000",
+        "coverageBps": "5086",
+        "grossWageCents": "224000",
+        "eligWageCents": "224000",
+        "cmgRemCents": "113920",
+        "cmgCotCents": "52400",
+        "cmgTotalCents": "166320",
+        "netBeforeTaxCents": "177680",
+        "taxCreditAnnualCapCents": "1500000",
+        "taxCreditAnnualCents": "750000",
+        "taxCreditMonthlyCents": "62500",
+        "finalNetMonthlyCents": "115180",
+        "psuHourlyRateCents": "258",
+        "psuGrossMonthlyCents": "41280",
+        "psuFinalNetMonthlyCents": "26697",
+        "vsPsuMonthlyDeltaCents": "88483"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=500000c, R_PSU=500000c, tier=1 (1032ppm).",
+        "GrossWage=224000c, EligWage=224000c, cov=5086bps -> CMG_rem=113920c + CMG_cot=52400c = 166320c; NetBeforeTax=177680c.",
+        "TaxCredit=62500c/mo (cap 1500000c/yr) -> FinalNet=115180c/mo vs PSU=26697c/mo (delta 88483c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-12-DOMICILE-AGE3TO5-COT263",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "DSS-2B-2026-46-p8-263"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "12,00",
+        "monthlyHours": "100",
+        "employerSocialEur": "700,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age3to5",
+        "ageOnJan1": "4",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "5284",
+        "grossWageCents": "120000",
+        "eligWageCents": "120000",
+        "cmgRemCents": "63406",
+        "cmgCotCents": "26300",
+        "cmgTotalCents": "89706",
+        "netBeforeTaxCents": "100294",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "601764",
+        "taxCreditMonthlyCents": "50147",
+        "finalNetMonthlyCents": "50147",
+        "psuHourlyRateCents": "248",
+        "psuGrossMonthlyCents": "24800",
+        "psuFinalNetMonthlyCents": "12400",
+        "vsPsuMonthlyDeltaCents": "37747"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=400000c, R_PSU=400000c, tier=0 (1238ppm).",
+        "GrossWage=120000c, EligWage=120000c, cov=5284bps -> CMG_rem=63406c + CMG_cot=26300c = 89706c; NetBeforeTax=100294c.",
+        "TaxCredit=50147c/mo (cap 1350000c/yr) -> FinalNet=50147c/mo vs PSU=12400c/mo (delta 37747c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-13-DOMICILE-Q1-COT520",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-q1",
+      "evaluationDate": "2026-02-01",
+      "sourceRefs": [
+        "CMG-Q1-2026-Cot520"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "12,00",
+        "monthlyHours": "100",
+        "employerSocialEur": "1200,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "5229",
+        "grossWageCents": "120000",
+        "eligWageCents": "120000",
+        "cmgRemCents": "62751",
+        "cmgCotCents": "52000",
+        "cmgTotalCents": "114751",
+        "netBeforeTaxCents": "125249",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "675000",
+        "taxCreditMonthlyCents": "56250",
+        "finalNetMonthlyCents": "68999",
+        "psuHourlyRateCents": "248",
+        "psuGrossMonthlyCents": "24800",
+        "psuFinalNetMonthlyCents": "12400",
+        "vsPsuMonthlyDeltaCents": "56599"
+      },
+      "derivation": [
+        "fr-cmg-2026-q1 (2026-02-01): R_CMG=400000c, R_PSU=400000c, tier=0 (1238ppm).",
+        "GrossWage=120000c, EligWage=120000c, cov=5229bps -> CMG_rem=62751c + CMG_cot=52000c = 114751c; NetBeforeTax=125249c.",
+        "TaxCredit=56250c/mo (cap 1350000c/yr) -> FinalNet=68999c/mo vs PSU=12400c/mo (delta 56599c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-14-DOMICILE-Q1-AGE3TO5-COT260",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-q1",
+      "evaluationDate": "2026-02-01",
+      "sourceRefs": [
+        "CMG-Q1-2026-Cot260"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "12,00",
+        "monthlyHours": "100",
+        "employerSocialEur": "700,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age3to5",
+        "ageOnJan1": "3",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "5229",
+        "grossWageCents": "120000",
+        "eligWageCents": "120000",
+        "cmgRemCents": "62751",
+        "cmgCotCents": "26000",
+        "cmgTotalCents": "88751",
+        "netBeforeTaxCents": "101249",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "607494",
+        "taxCreditMonthlyCents": "50625",
+        "finalNetMonthlyCents": "50624",
+        "psuHourlyRateCents": "248",
+        "psuGrossMonthlyCents": "24800",
+        "psuFinalNetMonthlyCents": "12400",
+        "vsPsuMonthlyDeltaCents": "38224"
+      },
+      "derivation": [
+        "fr-cmg-2026-q1 (2026-02-01): R_CMG=400000c, R_PSU=400000c, tier=0 (1238ppm).",
+        "GrossWage=120000c, EligWage=120000c, cov=5229bps -> CMG_rem=62751c + CMG_cot=26000c = 88751c; NetBeforeTax=101249c.",
+        "TaxCredit=50625c/mo (cap 1350000c/yr) -> FinalNet=50624c/mo vs PSU=12400c/mo (delta 38224c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-15-DOMICILE-ABOVE-CAP-1518",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "DSS-2B-2026-46-Cap1518"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "18,00",
+        "monthlyHours": "100",
+        "employerSocialEur": "400,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "300000",
+        "rPsuCents": "300000",
+        "coverageBps": "6463",
+        "grossWageCents": "180000",
+        "eligWageCents": "151800",
+        "cmgRemCents": "98106",
+        "cmgCotCents": "20000",
+        "cmgTotalCents": "118106",
+        "netBeforeTaxCents": "101894",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "611364",
+        "taxCreditMonthlyCents": "50947",
+        "finalNetMonthlyCents": "50947",
+        "psuHourlyRateCents": "186",
+        "psuGrossMonthlyCents": "18600",
+        "psuFinalNetMonthlyCents": "9300",
+        "vsPsuMonthlyDeltaCents": "41647"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=300000c, R_PSU=300000c, tier=0 (1238ppm).",
+        "GrossWage=180000c, EligWage=151800c, cov=6463bps -> CMG_rem=98106c + CMG_cot=20000c = 118106c; NetBeforeTax=101894c.",
+        "TaxCredit=50947c/mo (cap 1350000c/yr) -> FinalNet=50947c/mo vs PSU=9300c/mo (delta 41647c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-16-DOMICILE-BELOW-COT-CAP",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-17-50pct"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "11,00",
+        "monthlyHours": "80",
+        "employerSocialEur": "300,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "300000",
+        "rPsuCents": "300000",
+        "coverageBps": "6463",
+        "grossWageCents": "88000",
+        "eligWageCents": "88000",
+        "cmgRemCents": "56873",
+        "cmgCotCents": "15000",
+        "cmgTotalCents": "71873",
+        "netBeforeTaxCents": "46127",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "276762",
+        "taxCreditMonthlyCents": "23064",
+        "finalNetMonthlyCents": "23063",
+        "psuHourlyRateCents": "186",
+        "psuGrossMonthlyCents": "14880",
+        "psuFinalNetMonthlyCents": "7440",
+        "vsPsuMonthlyDeltaCents": "15623"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=300000c, R_PSU=300000c, tier=0 (1238ppm).",
+        "GrossWage=88000c, EligWage=88000c, cov=6463bps -> CMG_rem=56873c + CMG_cot=15000c = 71873c; NetBeforeTax=46127c.",
+        "TaxCredit=23064c/mo (cap 1350000c/yr) -> FinalNet=23063c/mo vs PSU=7440c/mo (delta 15623c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-17-SINGLE-PARENT-AGE6TO11-ASSMAT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "Decret-2025-515-Single12"
+      ],
+      "input": {
+        "monthlyIncomeEur": "2400,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "60",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age6to11",
+        "ageOnJan1": "8",
+        "isSingleParent": true,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": false,
+        "taxCreditEligible": false,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "240000",
+        "rPsuCents": "240000",
+        "coverageBps": "6974",
+        "grossWageCents": "29460",
+        "eligWageCents": "29460",
+        "cmgRemCents": "20546",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "20546",
+        "netBeforeTaxCents": "8914",
+        "taxCreditAnnualCapCents": "0",
+        "taxCreditAnnualCents": "0",
+        "taxCreditMonthlyCents": "0",
+        "finalNetMonthlyCents": "8914",
+        "psuHourlyRateCents": "0",
+        "psuGrossMonthlyCents": "0",
+        "psuFinalNetMonthlyCents": "0",
+        "vsPsuMonthlyDeltaCents": "0"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=240000c, R_PSU=240000c, tier=0 (619ppm).",
+        "GrossWage=29460c, EligWage=29460c, cov=6974bps -> CMG_rem=20546c + CMG_cot=0c = 20546c; NetBeforeTax=8914c.",
+        "TaxCredit=0c/mo (cap 0c/yr) -> FinalNet=8914c/mo vs PSU=0c/mo (delta 0c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-18-COUPLE-AGE6TO11-INELIGIBLE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-Age6Limit"
+      ],
+      "input": {
+        "monthlyIncomeEur": "2400,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "60",
+        "employerSocialEur": "100,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age6to11",
+        "ageOnJan1": "8",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": false,
+        "psuApplicable": false,
+        "taxCreditEligible": false,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "240000",
+        "rPsuCents": "240000",
+        "coverageBps": "0",
+        "grossWageCents": "29460",
+        "eligWageCents": "29460",
+        "cmgRemCents": "0",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "0",
+        "netBeforeTaxCents": "39460",
+        "taxCreditAnnualCapCents": "0",
+        "taxCreditAnnualCents": "0",
+        "taxCreditMonthlyCents": "0",
+        "finalNetMonthlyCents": "39460",
+        "psuHourlyRateCents": "0",
+        "psuGrossMonthlyCents": "0",
+        "psuFinalNetMonthlyCents": "0",
+        "vsPsuMonthlyDeltaCents": "0"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=240000c, R_PSU=240000c, tier=0 (619ppm).",
+        "GrossWage=29460c, EligWage=29460c, cov=0bps -> CMG_rem=0c + CMG_cot=0c = 0c; NetBeforeTax=39460c.",
+        "TaxCredit=0c/mo (cap 0c/yr) -> FinalNet=39460c/mo vs PSU=0c/mo (delta 0c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-19-SINGLE-PARENT-AGE6TO11-DOMICILE-199S",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "Decret-2025-515-Single12",
+        "CGI-199-sexdecies"
+      ],
+      "input": {
+        "monthlyIncomeEur": "2400,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "12,00",
+        "monthlyHours": "50",
+        "employerSocialEur": "250,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age6to11",
+        "ageOnJan1": "8",
+        "isSingleParent": true,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": false,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "1238",
+        "rCmgCents": "240000",
+        "rPsuCents": "240000",
+        "coverageBps": "7170",
+        "grossWageCents": "60000",
+        "eligWageCents": "60000",
+        "cmgRemCents": "43022",
+        "cmgCotCents": "12500",
+        "cmgTotalCents": "55522",
+        "netBeforeTaxCents": "29478",
+        "taxCreditAnnualCapCents": "1350000",
+        "taxCreditAnnualCents": "176868",
+        "taxCreditMonthlyCents": "14739",
+        "finalNetMonthlyCents": "14739",
+        "psuHourlyRateCents": "0",
+        "psuGrossMonthlyCents": "0",
+        "psuFinalNetMonthlyCents": "0",
+        "vsPsuMonthlyDeltaCents": "0"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=240000c, tier=0 (1238ppm), C_ref=1050c, single parent 6-11y eligible for CMG rem & cot (cap 26300c).",
+        "GrossWage=60000c, social=25000c -> CMG_rem=43022c + CMG_cot=min(12500c,26300c)=12500c -> CMG_total=55522c; NetBeforeTax=85000-55522=29478c.",
+        "CGI Art. 199 sexdecies (cap 1350000c): annualNet=353736c -> TaxCredit=176868c/yr (14739c/mo) -> FinalNet=14739c/mo."
+      ]
+    },
+    {
+      "id": "FR-CMG-20-JAN1-AGE5-TURNING6-ELIGIBLE-200QB",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CGI-200-quater-B-Jan1"
+      ],
+      "input": {
+        "monthlyIncomeEur": "2400,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "4,91",
+        "monthlyHours": "60",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "age6to11",
+        "ageOnJan1": "5",
+        "isSingleParent": true,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "240000",
+        "rPsuCents": "240000",
+        "coverageBps": "6974",
+        "grossWageCents": "29460",
+        "eligWageCents": "29460",
+        "cmgRemCents": "20546",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "20546",
+        "netBeforeTaxCents": "8914",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "53484",
+        "taxCreditMonthlyCents": "4457",
+        "finalNetMonthlyCents": "4457",
+        "psuHourlyRateCents": "149",
+        "psuGrossMonthlyCents": "8940",
+        "psuFinalNetMonthlyCents": "4470",
+        "vsPsuMonthlyDeltaCents": "-13"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=240000c, R_PSU=240000c, tier=0 (619ppm).",
+        "GrossWage=29460c, EligWage=29460c, cov=6974bps -> CMG_rem=20546c + CMG_cot=0c = 20546c; NetBeforeTax=8914c.",
+        "TaxCredit=4457c/mo (cap 350000c/yr) -> FinalNet=4457c/mo vs PSU=4470c/mo (delta -13c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-21-SHARED-CUSTODY-200QB-HALF-CAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CGI-200-quater-B-Shared"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "2",
+        "isSingleParent": false,
+        "isSharedCustody": true,
+        "sharedCustodyChildren": "1"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "0",
+        "effortPpm": "619",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "5588",
+        "grossWageCents": "80000",
+        "eligWageCents": "80000",
+        "cmgRemCents": "44701",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "44701",
+        "netBeforeTaxCents": "35299",
+        "taxCreditAnnualCapCents": "175000",
+        "taxCreditAnnualCents": "87500",
+        "taxCreditMonthlyCents": "7292",
+        "finalNetMonthlyCents": "28007",
+        "psuHourlyRateCents": "217",
+        "psuGrossMonthlyCents": "34720",
+        "psuFinalNetMonthlyCents": "27428",
+        "vsPsuMonthlyDeltaCents": "579"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=0 (619ppm).",
+        "GrossWage=80000c, EligWage=80000c, cov=5588bps -> CMG_rem=44701c + CMG_cot=0c = 44701c; NetBeforeTax=35299c.",
+        "TaxCredit=7292c/mo (cap 175000c/yr) -> FinalNet=28007c/mo vs PSU=27428c/mo (delta 579c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-22-SHARED-CUSTODY-199S-750-BONUS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CGI-199-sexdecies-750"
+      ],
+      "input": {
+        "monthlyIncomeEur": "5000,00",
+        "careMode": "garde_domicile",
+        "hourlyWageEur": "14,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "1200,00",
+        "dependentChildren": "2",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "1"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "1",
+        "effortPpm": "1032",
+        "rCmgCents": "500000",
+        "rPsuCents": "500000",
+        "coverageBps": "5086",
+        "grossWageCents": "224000",
+        "eligWageCents": "224000",
+        "cmgRemCents": "113920",
+        "cmgCotCents": "52400",
+        "cmgTotalCents": "166320",
+        "netBeforeTaxCents": "177680",
+        "taxCreditAnnualCapCents": "1425000",
+        "taxCreditAnnualCents": "712500",
+        "taxCreditMonthlyCents": "59375",
+        "finalNetMonthlyCents": "118305",
+        "psuHourlyRateCents": "258",
+        "psuGrossMonthlyCents": "41280",
+        "psuFinalNetMonthlyCents": "26697",
+        "vsPsuMonthlyDeltaCents": "91608"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=500000c, R_PSU=500000c, tier=1 (1032ppm).",
+        "GrossWage=224000c, EligWage=224000c, cov=5086bps -> CMG_rem=113920c + CMG_cot=52400c = 166320c; NetBeforeTax=177680c.",
+        "TaxCredit=59375c/mo (cap 1425000c/yr) -> FinalNet=118305c/mo vs PSU=26697c/mo (delta 91608c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-23-ONE-AEEH-CHILD-SHIFTS-1-TIER",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CNAF-AEEH-TierShift"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "1",
+        "aeehChildrenCount": "1",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "1",
+        "effortPpm": "516",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "6322",
+        "grossWageCents": "80000",
+        "eligWageCents": "80000",
+        "cmgRemCents": "50574",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "50574",
+        "netBeforeTaxCents": "29426",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "175000",
+        "taxCreditMonthlyCents": "14583",
+        "finalNetMonthlyCents": "14843",
+        "psuHourlyRateCents": "181",
+        "psuGrossMonthlyCents": "28960",
+        "psuFinalNetMonthlyCents": "14480",
+        "vsPsuMonthlyDeltaCents": "363"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=1 (516ppm).",
+        "GrossWage=80000c, EligWage=80000c, cov=6322bps -> CMG_rem=50574c + CMG_cot=0c = 50574c; NetBeforeTax=29426c.",
+        "TaxCredit=14583c/mo (cap 350000c/yr) -> FinalNet=14843c/mo vs PSU=14480c/mo (delta 363c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-24-TWO-AEEH-CHILDREN-SHIFTS-2-TIERS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CNAF-MultiAEEH-Shift"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "2",
+        "aeehChildrenCount": "2",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "3",
+        "effortPpm": "310",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "7790",
+        "grossWageCents": "80000",
+        "eligWageCents": "80000",
+        "cmgRemCents": "62322",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "62322",
+        "netBeforeTaxCents": "17678",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "106068",
+        "taxCreditMonthlyCents": "8839",
+        "finalNetMonthlyCents": "8839",
+        "psuHourlyRateCents": "109",
+        "psuGrossMonthlyCents": "17440",
+        "psuFinalNetMonthlyCents": "8720",
+        "vsPsuMonthlyDeltaCents": "119"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=3 (310ppm).",
+        "GrossWage=80000c, EligWage=80000c, cov=7790bps -> CMG_rem=62322c + CMG_cot=0c = 62322c; NetBeforeTax=17678c.",
+        "TaxCredit=8839c/mo (cap 350000c/yr) -> FinalNet=8839c/mo vs PSU=8720c/mo (delta 119c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-25-AEEH-CLAMPS-AT-TIER-4",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CNAF-AEEH-Tier4Clamp"
+      ],
+      "input": {
+        "monthlyIncomeEur": "3500,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "160",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "4",
+        "aeehChildrenCount": "3",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "4",
+        "effortPpm": "206",
+        "rCmgCents": "350000",
+        "rPsuCents": "350000",
+        "coverageBps": "8532",
+        "grossWageCents": "80000",
+        "eligWageCents": "80000",
+        "cmgRemCents": "68253",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "68253",
+        "netBeforeTaxCents": "11747",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "70482",
+        "taxCreditMonthlyCents": "5874",
+        "finalNetMonthlyCents": "5873",
+        "psuHourlyRateCents": "72",
+        "psuGrossMonthlyCents": "11520",
+        "psuFinalNetMonthlyCents": "5760",
+        "vsPsuMonthlyDeltaCents": "113"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=350000c, R_PSU=350000c, tier=4 (206ppm).",
+        "GrossWage=80000c, EligWage=80000c, cov=8532bps -> CMG_rem=68253c + CMG_cot=0c = 68253c; NetBeforeTax=11747c.",
+        "TaxCredit=5874c/mo (cap 350000c/yr) -> FinalNet=5873c/mo vs PSU=5760c/mo (delta 113c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-26-THREE-CHILDREN-TIER-2",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-3Kids"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "140",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "3",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "2",
+        "effortPpm": "413",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "6635",
+        "grossWageCents": "70000",
+        "eligWageCents": "70000",
+        "cmgRemCents": "46448",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "46448",
+        "netBeforeTaxCents": "23552",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "141312",
+        "taxCreditMonthlyCents": "11776",
+        "finalNetMonthlyCents": "11776",
+        "psuHourlyRateCents": "165",
+        "psuGrossMonthlyCents": "23100",
+        "psuFinalNetMonthlyCents": "11550",
+        "vsPsuMonthlyDeltaCents": "226"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=400000c, R_PSU=400000c, tier=2 (413ppm).",
+        "GrossWage=70000c, EligWage=70000c, cov=6635bps -> CMG_rem=46448c + CMG_cot=0c = 46448c; NetBeforeTax=23552c.",
+        "TaxCredit=11776c/mo (cap 350000c/yr) -> FinalNet=11776c/mo vs PSU=11550c/mo (delta 226c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-27-FOUR-TO-SEVEN-CHILDREN-TIER-3",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-4to7Kids"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "140",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "5",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "3",
+        "effortPpm": "310",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "7475",
+        "grossWageCents": "70000",
+        "eligWageCents": "70000",
+        "cmgRemCents": "52322",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "52322",
+        "netBeforeTaxCents": "17678",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "106068",
+        "taxCreditMonthlyCents": "8839",
+        "finalNetMonthlyCents": "8839",
+        "psuHourlyRateCents": "124",
+        "psuGrossMonthlyCents": "17360",
+        "psuFinalNetMonthlyCents": "8680",
+        "vsPsuMonthlyDeltaCents": "159"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=400000c, R_PSU=400000c, tier=3 (310ppm).",
+        "GrossWage=70000c, EligWage=70000c, cov=7475bps -> CMG_rem=52322c + CMG_cot=0c = 52322c; NetBeforeTax=17678c.",
+        "TaxCredit=8839c/mo (cap 350000c/yr) -> FinalNet=8839c/mo vs PSU=8680c/mo (delta 159c)."
+      ]
+    },
+    {
+      "id": "FR-CMG-28-EIGHT-PLUS-CHILDREN-TIER-4",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "fr-cmg-2026-apr",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "CSS-D531-18-8PlusKids"
+      ],
+      "input": {
+        "monthlyIncomeEur": "4000,00",
+        "careMode": "assistante_maternelle",
+        "hourlyWageEur": "5,00",
+        "monthlyHours": "140",
+        "employerSocialEur": "0,00",
+        "dependentChildren": "8",
+        "aeehChildrenCount": "0",
+        "childAgeBracket": "under3",
+        "ageOnJan1": "1",
+        "isSingleParent": false,
+        "isSharedCustody": false,
+        "sharedCustodyChildren": "0"
+      },
+      "expected": {
+        "cmgEligible": true,
+        "psuApplicable": true,
+        "taxCreditEligible": true,
+        "effectiveTier": "4",
+        "effortPpm": "206",
+        "rCmgCents": "400000",
+        "rPsuCents": "400000",
+        "coverageBps": "8322",
+        "grossWageCents": "70000",
+        "eligWageCents": "70000",
+        "cmgRemCents": "58253",
+        "cmgCotCents": "0",
+        "cmgTotalCents": "58253",
+        "netBeforeTaxCents": "11747",
+        "taxCreditAnnualCapCents": "350000",
+        "taxCreditAnnualCents": "70482",
+        "taxCreditMonthlyCents": "5874",
+        "finalNetMonthlyCents": "5873",
+        "psuHourlyRateCents": "82",
+        "psuGrossMonthlyCents": "11480",
+        "psuFinalNetMonthlyCents": "5740",
+        "vsPsuMonthlyDeltaCents": "133"
+      },
+      "derivation": [
+        "fr-cmg-2026-apr (2026-07-01): R_CMG=400000c, R_PSU=400000c, tier=4 (206ppm).",
+        "GrossWage=70000c, EligWage=70000c, cov=8322bps -> CMG_rem=58253c + CMG_cot=0c = 58253c; NetBeforeTax=11747c.",
+        "TaxCredit=5874c/mo (cap 350000c/yr) -> FinalNet=5873c/mo vs PSU=5740c/mo (delta 133c)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "FR-CMG-AMOUNT-001: Exact Euro cents (0,00..50000,00 EUR) with decimal comma, rejecting grouping separators and sub-cent precision",
+      "digits": 2,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "3.500,00",
+        null
+      ],
+      "min": "0",
+      "max": "5000000",
+      "extra": [
+        [
+          "3500,00",
+          350000
+        ],
+        [
+          "4,91",
+          491
+        ],
+        [
+          "821,00",
+          82100
+        ],
+        [
+          "50000,01",
+          null
+        ],
+        [
+          "4,915",
+          null
+        ],
+        [
+          "3 500,00",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monthlyIncomeField": {
+        "basis": "FR-CMG-FIELD-INC-001: Monthly household resources (N-2 / 12) accepts 0,00..50000,00 EUR",
+        "field": "monthlyIncomeEur",
+        "outputId": "finalNetMonthlyCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "3500,00",
+          20716
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1,00",
+            null
+          ],
+          [
+            "50000,01",
+            null
+          ],
+          [
+            "3500,123",
+            null
+          ],
+          [
+            "3 500,00",
+            null
+          ],
+          [
+            "0,00",
+            4140
+          ]
+        ]
+      },
+      "hourlyWageField": {
+        "basis": "FR-CMG-FIELD-WAGE-001: Salary-only hourly wage accepts 0,01..50,00 EUR/h",
+        "field": "hourlyWageEur",
+        "outputId": "finalNetMonthlyCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "5,00",
+          20716
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0,00",
+            null
+          ],
+          [
+            "-1,00",
+            null
+          ],
+          [
+            "50,01",
+            null
+          ],
+          [
+            "5,005",
+            null
+          ],
+          [
+            "4,91",
+            20081
+          ]
+        ]
+      },
+      "monthlyHoursField": {
+        "basis": "FR-CMG-FIELD-HRS-001: Monthly care hours accepts whole integers 1..300",
+        "field": "monthlyHours",
+        "outputId": "finalNetMonthlyCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "160",
+          20716
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "301",
+            null
+          ],
+          [
+            "160,5",
+            null
+          ],
+          [
+            "100",
+            11031
+          ]
+        ]
+      },
+      "employerSocialField": {
+        "basis": "FR-CMG-FIELD-SOC-001: Optional monthly total eligible social contributions (employer + employee) accepts 0,00..5000,00 EUR",
+        "field": "employerSocialEur",
+        "outputId": "cmgCotCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "0,00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10,00",
+            null
+          ],
+          [
+            "5000,01",
+            null
+          ],
+          [
+            "100,125",
+            null
+          ],
+          [
+            "300,00",
+            30000
+          ]
+        ]
+      },
+      "dependentChildrenField": {
+        "basis": "FR-CMG-FIELD-KIDS-001: Dependent children accepts whole integers 1..10",
+        "field": "dependentChildren",
+        "outputId": "effortPpm",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "1",
+          619
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "11",
+            null
+          ],
+          [
+            "2,5",
+            null
+          ],
+          [
+            "3",
+            413
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "q1VsAprRuleSetBoundary": {
+        "basis": "FR-CMG-BOUNDARY-DATE-2026: 2026-03-31 uses fr-cmg-2026-q1 (€815 floor, €4.85/€8.00); 2026-04-01 switches to fr-cmg-2026-apr (€821 floor, €4.91/€8.09)",
+        "field": "evaluationDate",
+        "outputId": "eligWageCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "evaluationDate": "2026-03-31",
+            "hourlyWageEur": "8,05",
+            "monthlyHours": "100"
+          },
+          80000
+        ],
+        "at": [
+          {
+            "evaluationDate": "2026-04-01",
+            "hourlyWageEur": "8,05",
+            "monthlyHours": "100"
+          },
+          80500
+        ],
+        "after": [
+          {
+            "evaluationDate": "2026-12-31",
+            "hourlyWageEur": "8,05",
+            "monthlyHours": "100"
+          },
+          80500
+        ]
+      },
+      "cmgFloor821Boundary": {
+        "basis": "FR-CMG-BOUNDARY-FLOOR-CMG: From Apr 2026, R_CMG clamps at €821.00 (DSS/2B/2026/46 p. 7)",
+        "field": "monthlyIncomeEur",
+        "outputId": "rCmgCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "820,99",
+          82100
+        ],
+        "at": [
+          "821,00",
+          82100
+        ],
+        "after": [
+          "821,01",
+          82101
+        ]
+      },
+      "psuFloor81462Boundary": {
+        "basis": "FR-CMG-BOUNDARY-FLOOR-PSU: CNAF 2026 Crèche PSU clamps at €814.62 (distinct from CMG €821.00)",
+        "field": "monthlyIncomeEur",
+        "outputId": "rPsuCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "814,61",
+          81462
+        ],
+        "at": [
+          "814,62",
+          81462
+        ],
+        "after": [
+          "814,63",
+          81463
+        ]
+      },
+      "resourceCeiling8500Boundary": {
+        "basis": "FR-CMG-BOUNDARY-CEIL-8500: Monthly resources above €8,500 clamp to €8,500 for CMG & PSU",
+        "field": "monthlyIncomeEur",
+        "outputId": "rCmgCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "8499,99",
+          849999
+        ],
+        "at": [
+          "8500,00",
+          850000
+        ],
+        "after": [
+          "10000,00",
+          850000
+        ]
+      },
+      "assmatCap809ProRataBoundary": {
+        "basis": "FR-CMG-BOUNDARY-CAP-ASSMAT: Above €8.09/h (Apr 2026), Assmat CMG cotisations switches from 100% to pro-rata (8.09 / hourlyWage)",
+        "field": "hourlyWageEur",
+        "outputId": "cmgCotCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "hourlyWageEur": "8,08",
+            "employerSocialEur": "540,00"
+          },
+          54000
+        ],
+        "at": [
+          {
+            "hourlyWageEur": "8,09",
+            "employerSocialEur": "540,00"
+          },
+          54000
+        ],
+        "after": [
+          {
+            "hourlyWageEur": "9,00",
+            "employerSocialEur": "540,00"
+          },
+          48540
+        ]
+      },
+      "domicileCotCap524Boundary": {
+        "basis": "FR-CMG-BOUNDARY-COT-524: Garde à domicile (<3y) 50% social contribution coverage caps at €524.00/mo from Apr 2026",
+        "field": "employerSocialEur",
+        "outputId": "cmgCotCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "careMode": "garde_domicile",
+            "employerSocialEur": "1046,00"
+          },
+          52300
+        ],
+        "at": [
+          {
+            "careMode": "garde_domicile",
+            "employerSocialEur": "1048,00"
+          },
+          52400
+        ],
+        "after": [
+          {
+            "careMode": "garde_domicile",
+            "employerSocialEur": "1200,00"
+          },
+          52400
+        ]
+      },
+      "domicileCotCap263Boundary": {
+        "basis": "FR-CMG-BOUNDARY-COT-263: Garde à domicile (3-5y) 50% social contribution coverage caps at €263.00/mo from Apr 2026",
+        "field": "employerSocialEur",
+        "outputId": "cmgCotCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "careMode": "garde_domicile",
+            "childAgeBracket": "age3to5",
+            "ageOnJan1": "4",
+            "employerSocialEur": "524,00"
+          },
+          26200
+        ],
+        "at": [
+          {
+            "careMode": "garde_domicile",
+            "childAgeBracket": "age3to5",
+            "ageOnJan1": "4",
+            "employerSocialEur": "526,00"
+          },
+          26300
+        ],
+        "after": [
+          {
+            "careMode": "garde_domicile",
+            "childAgeBracket": "age3to5",
+            "ageOnJan1": "4",
+            "employerSocialEur": "700,00"
+          },
+          26300
+        ]
+      },
+      "multiAeehTierShiftBoundary": {
+        "basis": "FR-CMG-BOUNDARY-AEEH: Each AEEH child shifts effort tier down by 1 (0->0.0619%, 1->0.0516%, 2->0.0413%)",
+        "field": "aeehChildrenCount",
+        "outputId": "effortPpm",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "dependentChildren": "2",
+            "aeehChildrenCount": "0"
+          },
+          516
+        ],
+        "at": [
+          {
+            "dependentChildren": "2",
+            "aeehChildrenCount": "1"
+          },
+          413
+        ],
+        "after": [
+          {
+            "dependentChildren": "2",
+            "aeehChildrenCount": "2"
+          },
+          310
+        ]
+      },
+      "jan1Age6TaxCreditBoundary": {
+        "basis": "FR-CMG-BOUNDARY-AGE6: CGI Art. 200 quater B checks age on Jan 1 (<6); 5 stays eligible (€3,500 cap), 6 becomes €0",
+        "field": "ageOnJan1",
+        "outputId": "taxCreditAnnualCapCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "childAgeBracket": "age3to5",
+            "ageOnJan1": "4"
+          },
+          350000
+        ],
+        "at": [
+          {
+            "childAgeBracket": "age6to11",
+            "ageOnJan1": "5",
+            "isSingleParent": true
+          },
+          350000
+        ],
+        "after": [
+          {
+            "childAgeBracket": "age6to11",
+            "ageOnJan1": "6",
+            "isSingleParent": true
+          },
+          0
+        ]
+      }
+    }
+  }
+}

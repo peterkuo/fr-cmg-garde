@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "法國 2026 改革後托育補助 CMG（CSS Art. D. 531-17/18、DSS/2B/2026/46：2026 Q1 與 4 月起雙期規則、獨立 CMG €821/€815 與 PSU €814,62 下限、€8 500 上限、Assmat/Domicile 參考價與上限、CMG rémunération + CMG cotisations、多孩 AEEH 降級、單親 6–11 歲延伸、CGI Art. 200 quater B 1/1 滿 6 歲判斷與 Art. 199 sexdecies 共監護 +€750）與 Crèche PSU 並排對比之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "fr-cmg-garde-2026",
+      "name": "輸入家庭月資源、托育模式（Assistante maternelle / Garde à domicile）、時薪、月時數、選填雇主社保費、扶養與 AEEH 孩童數、孩童年齡與 1/1 年齡、單親／輪流監護，即時試算 2026 法國 CMG（薪酬＋社保）、50% 稅額抵免與 Crèche PSU 淨花費對比",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見每月淨自付額、CMG（薪酬＋社保）、50% 稅額抵免與 Crèche PSU 比較",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "法國家長透過手機快速比較 2026 改革後 CMG 與 Crèche PSU 實付成本"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 單頁列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 Q1／4 月雙期規則、CMG 薪酬＋社保拆解與 Crèche PSU 並排對比"
+        }
+      ]
+    }
+  ]
+}

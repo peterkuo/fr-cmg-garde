@@ -591,6 +591,27 @@ dialog footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(-
 #toast:not(:popover-open) { display: none; }
 #toast button { border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #fff; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   body { padding: 0; background: #fff; }
@@ -919,7 +940,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undo">Annuler</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
